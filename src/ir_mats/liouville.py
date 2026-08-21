@@ -3,8 +3,9 @@ from __future__ import annotations
 import numpy as np
 # import functools as ft
 from typing import TYPE_CHECKING
-from scipy.special import eval_legendre, spherical_jn, factorial # legendre, comb
+from scipy.special import spherical_jn, factorial
 from scipy.integrate import quad_vec
+from .__scipy_utils import normal_legendre
 
 
 if TYPE_CHECKING:
@@ -13,8 +14,6 @@ if TYPE_CHECKING:
     from .__new_types import RealScalar, Scalar, ArrayKey
 
 
-def normal_legendre(l, x):
-    return eval_legendre(l, x) * np.sqrt(l + 1/2)
 
 
 def fd_coefs(n: int, p: int = 8) -> NDArray[RealScalar]:
@@ -200,7 +199,7 @@ class LegendreFTExpansion(_LiouvilleExpansion):
         if not np.issubdtype(np.array(poly_list).dtype, np.integer):
             raise TypeError("Legendre FT expansion only accepts integer indeces for function basis.")
         
-        func_set = FuncSet(lambda t,l: (-1)**abs(t) * spherical_jn(l, r*t) * np.sqrt(l+1/2), poly_list)
+        func_set = FuncSet(lambda l,t: (-1)**abs(t) * spherical_jn(l, r*t) * np.sqrt(l+1/2), poly_list)
         super().__init__(func_set, coefs, discrete=True)
         
         self.__poly_list = poly_list

@@ -51,12 +51,12 @@ class IRBasis:
                                  domain = [0,self.beta])
     @property
     def vb(self):
-        return LegendreExpansion(tuple(i for i in range(self.__bker.u.shape[0])),
+        return LegendreExpansion(tuple(i for i in range(self.__bker.v.shape[0])),
                                  self.__bker.v.T * np.sqrt(1/self.wM),
                                  domain = [-self.wM,self.wM])
     @property
     def vf(self):
-        return LegendreExpansion(tuple(i for i in range(self.__fker.u.shape[0])),
+        return LegendreExpansion(tuple(i for i in range(self.__fker.v.shape[0])),
                                  self.__fker.v.T * np.sqrt(1/self.wM),
                                  domain = [-self.wM,self.wM])
     @property

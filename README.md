@@ -6,6 +6,8 @@ This is a preliminary version. More features will be added.
 
 Algorithms present here are mostly based on package `sparse-ir` with MIT license. My implementation wants to be more practical and understandable for users based on my own experience.
 
+This version already carry some issues, better use `sparse-ir`.
+
 
 ## Acknowledgements & Citations
 

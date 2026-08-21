@@ -4,7 +4,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 from scipy.integrate import quad_vec
 from warnings import warn
-from .__scipy_utils import legendre_vec, spherical_ive
+from .__scipy_utils import normal_legendre, legendre_factor_spherical_ive
 
 
 if TYPE_CHECKING:
@@ -16,10 +16,10 @@ if TYPE_CHECKING:
 
 def fermi_kernel_mat(L: float, P: int = 16, Q: int = 16) -> NDArray[float]:
     norm_factor = np.sqrt((P+1/2)*(Q+1/2))
-    even_integrand = lambda x: (spherical_ive(np.arange(0,P,2), 0.5*L*x)[:,None]/(1+np.exp(-L*np.abs(x))) *
-                                legendre_vec(np.arange(0,Q,2),x)[None,:] * norm_factor)
-    odd_integrand = lambda x: (spherical_ive(np.arange(1,P,2), 0.5*L*x)[:,None]/(1+np.exp(-L*np.abs(x))) *
-                                legendre_vec(np.arange(1,Q,2),x)[None,:] * norm_factor)
+    even_integrand = lambda x: (legendre_factor_spherical_ive(np.arange(0,P,2), 0.5*L*x)[:,None]/(1+np.exp(-L*np.abs(x))) *
+                                normal_legendre(np.arange(0,Q,2),x)[None,:] * norm_factor)
+    odd_integrand = lambda x: (legendre_factor_spherical_ive(np.arange(1,P,2), 0.5*L*x)[:,None]/(1+np.exp(-L*np.abs(x))) *
+                                normal_legendre(np.arange(1,Q,2),x)[None,:] * norm_factor)
     
     even_matrix = quad_vec(even_integrand, -1, 1)[0]
     odd_matrix = quad_vec(odd_integrand, -1, 1)[0]
@@ -36,10 +36,10 @@ def __pseudo_cschc(x: RealScalar | NDArray[RealScalar], L: RealScalar | NDArray[
 
 def boson_reg_kernel_mat(L: float, P: int = 16, Q: int = 16) -> NDArray[float]:
     norm_factor = np.sqrt((P+1/2)*(Q+1/2))
-    even_integrand = lambda x: (__pseudo_cschc(x, L) * spherical_ive(np.arange(0,P,2), 0.5*L*x)[:,None] *
-                                legendre_vec(np.arange(0,Q,2), x)[None,:] * norm_factor)
-    odd_integrand = lambda x: (__pseudo_cschc(x, L) * spherical_ive(np.arange(1,P,2), 0.5*L*x)[:,None] *
-                                legendre_vec(np.arange(1,Q,2), x)[None,:] * norm_factor)
+    even_integrand = lambda x: (__pseudo_cschc(x, L) * legendre_factor_spherical_ive(np.arange(0,P,2), 0.5*L*x)[:,None] *
+                                normal_legendre(np.arange(0,Q,2), x)[None,:] * norm_factor)
+    odd_integrand = lambda x: (__pseudo_cschc(x, L) * legendre_factor_spherical_ive(np.arange(1,P,2), 0.5*L*x)[:,None] *
+                                normal_legendre(np.arange(1,Q,2), x)[None,:] * norm_factor)
     
     even_matrix = quad_vec(even_integrand, -1, 1)[0]
     odd_matrix = quad_vec(odd_integrand, -1, 1)[0]
