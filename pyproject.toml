@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ir_mats"
+version = "0.1.0"
+description = "Intermediate basis implementation on imaginary time axis"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "Alejandro S. Miñarro", email = "alex.san.min13@gmail.com"}
+]
+dependencies = [
+    "numpy",
+    "scipy"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ir_mats"]
